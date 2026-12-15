@@ -1,0 +1,9 @@
+{
+  "name": "sirf-byaaj-himmat",
+  "version": "1.0.0",
+  "description": "Keep your FD safe. Invest only the interest. Himmat, an AI, helps with the fear and picks how much.",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.12" },
+  "scripts": { "start": "node server.js", "test": "node --test test/*.test.js" }
+}

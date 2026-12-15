@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2300B9F1'/%3E%3Ctext x='16' y='24' font-size='22' font-weight='bold' text-anchor='middle' fill='%2314246B'%3E₹%3C/text%3E%3C/svg%3E">
+<title>Sirf Byaaj: talk to Himmat</title>
+<style>
+@font-face{font-family:Anek;src:url(/anek.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%}
+:root{--navy:#14246B;--cyan:#00B9F1;--pale:#DDF4FD;--red:#E4204C;--soft:#42508A}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{font-family:Anek,system-ui,sans-serif;color:var(--navy);background:var(--pale);font-size:18px;line-height:1.35}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;font-weight:700;padding:13px 18px 9px;background:var(--cyan)}
+button:disabled{opacity:.5;cursor:default}
+button.plain{background:#fff;border:2px solid var(--navy)}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.app{max-width:1080px;margin:0 auto;height:100%;display:grid;grid-template-columns:380px 1fr;gap:28px;padding:28px}
+h1{font-size:46px;font-weight:800;line-height:1.12}
+.sub{font-size:20px;font-weight:600;margin-bottom:18px}
+.left{display:flex;flex-direction:column;min-height:0;overflow:auto}
+.slab{background:var(--cyan);border-radius:8px;padding:20px 22px 14px;box-shadow:inset 0 -9px 0 #008EC0}
+.slab label{font-weight:700;display:block}
+.slab input{width:100%;border:0;background:transparent;font-size:46px;font-weight:800;line-height:1;padding:4px 0}
+.slab .r{display:flex;align-items:center;gap:8px;font-weight:600}.slab .r input{width:74px;font-size:22px;background:#fff;border-radius:8px;padding:5px 8px 1px}
+.card{background:#fff;border-radius:18px;padding:20px 22px 16px;margin-top:16px}
+.card h2{font-size:20px;font-weight:700}
+.big{font-size:60px;font-weight:800;line-height:1;margin:6px 0 2px}
+.bar{height:20px;border-radius:10px;background:var(--pale);overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;width:0;background:var(--cyan);transition:width .6s}
+.small{font-size:16px;color:var(--soft)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.row button{flex:1 1 150px}
+.hist{display:flex;gap:5px;align-items:flex-end;height:64px;margin-top:12px}.hist i{flex:1;max-width:30px;background:var(--navy);border-radius:4px 4px 0 0;min-height:3px}
+.chat{background:#fff;border-radius:24px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.head{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:2px solid var(--pale)}
+.head svg{width:74px;height:80px;overflow:visible}.head b{font-size:28px;font-weight:800;line-height:1}.head select{margin-left:auto;padding:9px 10px 5px;border-radius:12px;border:2px solid var(--navy);background:#fff;font-weight:600}
+.log{flex:1;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:12px}
+.m{max-width:78%;padding:13px 18px 9px;border-radius:20px;background:var(--pale);font-size:20px;font-weight:500;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.me{align-self:flex-end;background:var(--navy);color:#fff}
+.m.err{background:#FFE3EA}
+.ask{display:flex;gap:10px;padding:16px 20px;border-top:2px solid var(--pale)}
+.ask input{flex:1;min-width:0;border:2px solid var(--navy);border-radius:14px;padding:12px 16px 8px}
+#mic.on{background:var(--red);color:#fff}
+.over{position:fixed;inset:0;background:var(--navy);color:#fff;z-index:9;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.game{width:min(860px,94vw);text-align:center}
+.game h2{font-size:clamp(30px,5vw,50px);font-weight:800;line-height:1.05}
+.game .v{font-size:clamp(70px,15vw,150px);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.game svg{width:100%;height:210px;overflow:visible}
+#sell{background:var(--red);color:#fff;font-size:56px;font-weight:800;padding:26px 70px 12px;border-radius:26px}
+.game p{font-size:24px;margin:12px 0 18px}
+.pop{position:fixed;background:#fff;color:var(--navy);font-weight:700;font-size:22px;padding:12px 18px 7px;border-radius:14px}
+.fdsafe{font-size:22px;font-weight:700;color:#8FE2FC;margin-top:18px}
+@media(max-width:860px){.app{grid-template-columns:1fr;height:auto;padding:16px}.chat{height:78vh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="left">
+    <h1>Sirf Byaaj</h1>
+    <p class="sub">Keep your FD safe. Invest only the interest.</p>
+    <div class="slab">
+      <label for="fd">Your FD (₹). We never touch it.</label>
+      <input id="fd" inputmode="numeric" value="1,00,000">
+      <div class="r"><label for="rate">Interest</label><input id="rate" inputmode="decimal" value="6.5">% a year</div>
+    </div>
+    <div class="card">
+      <h2 id="mtitle">Month 1</h2>
+      <div class="big" id="amt">₹0</div>
+      <div id="of">to invest from ₹542 interest</div>
+      <div class="bar"><i id="fill"></i></div>
+      <p class="small" id="why">Talk to Himmat. He will pick how much.</p>
+      <div class="hist" id="hist" hidden></div>
+      <div class="row"><button id="next" disabled>Go to next month</button></div>
+    </div>
+    <div class="row"><button class="plain" id="play">Play the crash game</button><button class="plain" id="fell" disabled>Market fell today!</button></div>
+    <p class="small" style="margin-top:14px">Hackathon demo by Team Tokenmaxxers. No real money moves. This is not an official Paytm app and not investment advice.</p>
+  </div>
+  <div class="chat">
+    <div class="head"><svg id="him" viewBox="0 0 250 270" aria-hidden="true"></svg><div><b>Himmat</b><div class="small" id="mood">Your AI helper</div></div>
+      <select id="lang" aria-label="Language"><option value="hi">हिंदी</option><option value="en">English</option><option value="auto">My language</option></select></div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="ask" id="consent"><p style="flex:1">To reply, Himmat sends your words and FD numbers to an AI company (Groq). Is that okay?</p><button id="yes">Yes, start</button></div>
+    <form class="ask" id="form" hidden><button type="button" id="mic">Speak</button><input id="text" autocomplete="off" aria-label="Your message" placeholder="What scares you about investing?"><button id="send">Send</button></form>
+  </div>
+</div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
