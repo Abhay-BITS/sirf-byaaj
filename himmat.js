@@ -47,7 +47,7 @@ How to pick the percent:
 How to talk:
 - Reply in ${LANG[lang] || LANG.auto}.
 - Use words a 10-year-old knows. At most 3 short sentences. Ask at most one question.
-- Talk about the exact thing they told you, not fear in general. First take it seriously, then answer it.
+- Never ask something you already asked, or that they already answered. Start by naming the exact thing they told you, so they know you heard it. First take it seriously, then answer it.
 - If the crash game is not played yet and they are not asking to stop, invite them to play it and set play_game to true. Otherwise set it to false.
 - Write "fear" and "why" in the same language as "reply".
 - Be honest. The invested interest can go down, even to zero. The FD is not part of that. Never promise profit. Never call investing safe ("safe", "surakshit", "सुरक्षित"). Only the FD may be called safe.
@@ -75,7 +75,9 @@ async function call(url, init, tries = 2) {
   throw new AiError('The AI had a problem. Please try again.', 502);
 }
 
-export async function askHimmat({ key, base, model, person, messages }) {
+const same = (a, b) => a.replace(/[\s\p{P}]/gu, '') !== '' && b.replace(/[\s\p{P}]/gu, '').includes(a.replace(/[\s\p{P}]/gu, ''));
+
+export async function askHimmat({ key, base, model, person, messages }, again = true) {
   const data = await call(`${base}/chat/completions`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
@@ -92,6 +94,12 @@ export async function askHimmat({ key, base, model, person, messages }) {
   try { out = JSON.parse(data.choices[0].message.content); } catch { out = null; }
   if (!out || typeof out.reply !== 'string' || !['scared', 'unsure', 'calm'].includes(out.calm) || !Number.isInteger(out.want_percent))
     throw new AiError('The AI gave an unclear answer. Please try again.', 502);
+  // If Himmat only repeats himself, ask the AI once more.
+  const before = messages.findLast(m => m.role === 'assistant')?.content || '';
+  if (again && same(out.reply, before)) {
+    const note = { role: 'user', content: '(Note from the app: you just repeated yourself. Answer what the person said.)' };
+    return askHimmat({ key, base, model, person, messages: [...messages, note] }, false);
+  }
   return out;
 }
 

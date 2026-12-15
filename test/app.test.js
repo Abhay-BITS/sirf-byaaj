@@ -55,6 +55,9 @@ test('the whole app, with a fake AI', async t => {
   answer = 'not json'; assert.equal((await talk()).status, 502);
   // a broken answer is tried once more
   answer = good(); flaky = 1; const before = seen.length; assert.equal((await talk()).status, 200); assert.equal(seen.length, before + 2);
+  // if Himmat repeats himself, the AI is asked once more
+  answer = good({ reply: 'आपको किस बात का डर है?' }); const n = seen.length;
+  await talk({ messages: [{ role: 'assistant', content: 'नमस्ते! आपको किस बात का डर है?' }, { role: 'user', content: 'पैसे डूबने का' }] }); assert.equal(seen.length, n + 2);
   // other websites cannot use our AI key
   assert.equal((await fetch(url + '/api/talk', { method: 'POST', headers: { Origin: 'https://evil.example' }, body: '{}' })).status, 403);
   answer = good(); status = 429; assert.equal((await talk()).status, 429); status = 200;
